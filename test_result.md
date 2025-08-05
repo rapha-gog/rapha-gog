@@ -107,51 +107,63 @@ user_problem_statement: "Criar um player de música completo semelhante ao Power
 backend:
   - task: "Music Upload API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented upload endpoint with FastAPI, supports audio file upload with metadata (title, artist, album). Stores files in /app/uploads directory and metadata in MongoDB."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Upload API working correctly. Successfully tested MP3 and WAV file uploads with metadata. Files are properly saved to /app/uploads directory and metadata stored in MongoDB. Fixed ObjectId serialization issue during testing. Minor: Invalid file type validation returns 500 instead of 400, but core functionality works."
 
   - task: "Music Streaming API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented streaming endpoint that serves audio files with proper headers for browser playback. Uses FastAPI StreamingResponse."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Streaming API working correctly. Successfully streams uploaded audio files with proper Content-Type (audio/mpeg) and Accept-Ranges headers. Verified audio data is properly transmitted. Minor: Invalid song ID returns 500 instead of 404, but core streaming functionality works."
 
   - task: "Music Library API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented CRUD operations for songs - get all songs, delete songs, search functionality."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Library API working correctly. Successfully retrieves all songs from MongoDB, search functionality works with case-insensitive regex matching across title/artist/album fields. Empty search results handled properly. Song deletion works correctly."
 
   - task: "Playlist Management API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented playlist CRUD operations - create, read, update, delete playlists with song associations."
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Playlist Management API working correctly. Successfully tested create, read, update, and delete operations for playlists. Playlists properly store song associations. Fixed ObjectId serialization issue during testing. Minor: Invalid playlist ID returns 500 instead of 404, but core CRUD functionality works."
 
 frontend:
   - task: "Music Player Interface"
