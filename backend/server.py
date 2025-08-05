@@ -174,6 +174,7 @@ async def create_playlist(name: str = Form(...), song_ids: str = Form("[]")):
         }
         
         playlists_collection.insert_one(playlist_data)
+        # Return playlist data without MongoDB ObjectId
         return {"message": "Playlist created successfully", "playlist": playlist_data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
