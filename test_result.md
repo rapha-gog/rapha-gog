@@ -234,11 +234,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Music Upload API"
-    - "Music Streaming API" 
-    - "Music Library API"
     - "Music Player Interface"
     - "10-Band Equalizer"
+    - "Music Library Display"
+    - "Upload Functionality"
+    - "Playlist Management UI"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
