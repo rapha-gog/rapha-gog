@@ -108,6 +108,7 @@ async def upload_song(
         # Save to database
         songs_collection.insert_one(song_data)
         
+        # Return song data without MongoDB ObjectId
         return {"message": "Song uploaded successfully", "song": song_data}
     
     except Exception as e:
